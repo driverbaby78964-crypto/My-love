@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Little Love Story ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#fff5f8;
+    color:#542637;
+    overflow-x:hidden;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:
+    radial-gradient(circle at center,#fff 0%,#ffe8f1 45%,#ffc7dc 100%);
+}
+
+.hero-content{
+    position:relative;
+    z-index:5;
+    width:90%;
+    max-width:800px;
+    animation:fadeUp 1.5s ease;
+}
+
+.mini{
+    color:#a43868;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-family:Georgia,serif;
+    font-size:clamp(50px,10vw,100px);
+    color:#8e2855;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:19px;
+    line-height:1.8;
+}
+
+.start-btn,
+.edit-btn,
+.photo-btn,
+.music-btn,
+.surprise-btn{
+    border:none;
+    cursor:pointer;
+    border-radius:50px;
+    transition:.3s;
+}
+
+.start-btn{
+    margin-top:30px;
+    padding:17px 35px;
+    background:#a53061;
+    color:white;
+    font-size:17px;
+    box-shadow:0 10px 30px rgba(165,48,97,.3);
+}
+
+.start-btn:hover,
+.photo-btn:hover,
+.music-btn:hover{
+    transform:translateY(-3px) scale(1.03);
+}
+
+/* FLOWERS */
+
+.flower{
+    position:absolute;
+    font-size:65px;
+    animation:floatFlower 5s ease-in-out infinite;
+}
+
+.f1{left:5%;bottom:8%}
+.f2{left:15%;top:10%;animation-delay:1s}
+.f3{right:7%;bottom:10%;animation-delay:2s}
+.f4{right:15%;top:12%;animation-delay:1.5s}
+.f5{left:35%;bottom:5%;font-size:45px;animation-delay:2.5s}
+.f6{right:35%;top:7%;font-size:45px;animation-delay:3s}
+
+@keyframes floatFlower{
+    0%,100%{
+        transform:translateY(0) rotate(-5deg);
+    }
+    50%{
+        transform:translateY(-25px) rotate(7deg);
+    }
+}
+
+/* PETALS */
+
+.petal{
+    position:absolute;
+    top:-50px;
+    font-size:24px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-50px) rotate(0);
+    }
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+.p1{left:5%;animation-duration:8s}
+.p2{left:18%;animation-duration:11s;animation-delay:2s}
+.p3{left:32%;animation-duration:9s;animation-delay:4s}
+.p4{left:48%;animation-duration:12s;animation-delay:1s}
+.p5{left:63%;animation-duration:8s;animation-delay:3s}
+.p6{left:79%;animation-duration:10s;animation-delay:5s}
+.p7{left:92%;animation-duration:9s;animation-delay:2s}
+
+/* =========================
+   TOP CONTROLS
+========================= */
+
+.controls{
+    position:fixed;
+    top:18px;
+    right:18px;
+    z-index:9999;
+    display:flex;
+    gap:10px;
+}
+
+.music-btn{
+    width:52px;
+    height:52px;
+    background:#a53061;
+    color:white;
+    font-size:21px;
+}
+
+.edit-btn{
+    padding:0 18px;
+    background:white;
+    color:#8e2855;
+    font-weight:bold;
+    box-shadow:0 5px 20px rgba(0,0,0,.12);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+    padding:90px 20px;
+}
+
+.title{
+    text-align:center;
+    font-family:Georgia,serif;
+    color:#922d58;
+    font-size:clamp(38px,7vw,62px);
+    margin-bottom:25px;
+}
+
+.text{
+    max-width:750px;
+    margin:auto;
+    text-align:center;
+    line-height:2;
+    font-size:18px;
+}
+
+/* =========================
+   LETTER
+========================= */
+
+.letter-section{
+    background:white;
+}
+
+.letter{
+    max-width:800px;
+    margin:45px auto 0;
+    background:#fff8fa;
+    padding:45px;
+    border-radius:25px;
+    box-shadow:0 15px 50px rgba(90,30,60,.1);
+    font-family:Georgia,serif;
+    font-size:19px;
+    line-height:2;
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery-section{
+    background:#fff0f5;
+}
+
+.photo-controls{
+    text-align:center;
+    margin:30px 0;
+}
+
+.photo-btn{
+    padding:15px 25px;
+    background:#a53061;
+    color:white;
+    font-size:16px;
+    margin:5px;
+}
+
+#photoInput,
+#musicInput{
+    display:none;
+}
+
+.gallery{
+    max-width:1100px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.photo-card{
+    background:white;
+    padding:10px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(90,30,60,.1);
+    animation:fadeUp .7s ease;
+}
+
+.photo-card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:14px;
+}
+
+.photo-card button{
+    width:100%;
+    margin-top:10px;
+    border:none;
+    background:#ffe2eb;
+    color:#8e2855;
+    padding:10px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* =========================
+   TYPING
+========================= */
+
+.typing-section{
+    background:white;
+    text-align:center;
+}
+
+.typing{
+    min-height:70px;
+    color:#a53061;
+    font-family:Georgia,serif;
+    font-size:clamp(25px,5vw,42px);
+}
+
+/* =========================
+   FINAL
+========================= */
+
+.final{
+    min-height:90vh;
+    background:linear-gradient(135deg,#7d234a,#c4527d);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.final .title{
+    color:white;
+}
+
+.final p{
+    max-width:700px;
+    margin:auto;
+    font-size:19px;
+    line-height:2;
+}
+
+.surprise-btn{
+    margin-top:30px;
+    padding:16px 30px;
+    background:white;
+    color:#8e2855;
+    font-size:17px;
+}
+
+.secret{
+    display:none;
+    margin-top:30px;
+    font-family:Georgia,serif;
+    font-size:28px;
+    animation:fadeUp 1s ease;
+}
+
+footer{
+    background:#571d35;
+    color:#ffdce8;
+    padding:25px;
+    text-align:center;
+}
+
+/* =========================
+   EDITOR
+========================= */
+
+.editor{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(30,10,20,.75);
+    z-index:10000;
+    padding:20px;
+    overflow:auto;
+}
+
+.editor-box{
+    max-width:600px;
+    margin:50px auto;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+}
+
+.editor-box h2{
+    color:#8e2855;
+    font-family:Georgia,serif;
+    margin-bottom:20px;
+}
+
+.editor-box label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:7px;
+    font-weight:bold;
+}
+
+.editor-box input,
+.editor-box textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-family:inherit;
+}
+
+.editor-box textarea{
+    min-height:140px;
+    resize:vertical;
+}
+
+.save-btn{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#a53061;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.close-btn{
+    float:right;
+    border:none;
+    background:#eee;
+    padding:8px 13px;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:750px){
+
+    .gallery{
+        grid-template-columns:1fr;
+        max-width:450px;
+    }
+
+    .letter{
+        padding:28px 20px;
+        font-size:17px;
+    }
+
+    .flower{
+        font-size:42px;
+    }
+
+    .controls{
+        top:10px;
+        right:10px;
+    }
+
+    .edit-btn{
+        display:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================
+     CONTROLS
+========================= -->
+
+<div class="controls">
+
+    <button
+        class="music-btn"
+        onclick="toggleMusic()"
+        id="musicButton">
+        🎵
+    </button>
+
+    <button
+        class="edit-btn"
+        onclick="openEditor()">
+        ✏️ Edit
+    </button>
+
+</div>
+
+
+<!-- HIDDEN FILE INPUTS -->
+
+<input
+    type="file"
+    id="photoInput"
+    accept="image/*"
+    multiple>
+
+<input
+    type="file"
+    id="musicInput"
+    accept="audio/*">
+
+
+<audio id="music" loop></audio>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="flower f1">🌹</div>
+    <div class="flower f2">🌸</div>
+    <div class="flower f3">🌷</div>
+    <div class="flower f4">🌺</div>
+    <div class="flower f5">🌼</div>
+    <div class="flower f6">🌹</div>
+
+    <div class="petal p1">🌸</div>
+    <div class="petal p2">🌷</div>
+    <div class="petal p3">🌹</div>
+    <div class="petal p4">🌸</div>
+    <div class="petal p5">🌺</div>
+    <div class="petal p6">🌷</div>
+    <div class="petal p7">🌹</div>
+
+    <div class="hero-content">
+
+        <div class="mini">
+            A little surprise for you ❤️
+        </div>
+
+        <h1 id="nameDisplay">
+            My Love
+        </h1>
+
+        <p id="introDisplay">
+            I made this little website especially for you,
+            because you deserve something beautiful.
+        </p>
+
+        <button
+            class="start-btn"
+            onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
+
+            Open My Heart ❤️
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TYPING
+========================= -->
+
+<section class="typing-section">
+
+    <h2 class="title">
+        Just For You...
+    </h2>
+
+    <div
+        class="typing"
+        id="typing">
+    </div>
+
+</section>
+
+
+<!-- =========================
+     LETTER
+========================= -->
+
+<section
+    class="letter-section"
+    id="letter">
+
+    <h2 class="title">
+        A Letter From My Heart 💌
+    </h2>
+
+    <div
+        class="letter"
+        id="letterDisplay">
+
+        My love,
+
+        <br><br>
+
+        I don't know if words will ever be enough
+        to explain what you mean to me.
+
+        <br><br>
+
+        You make ordinary moments special.
+        Your smile can make my entire day better,
+        and having you in my life is something
+        I will always be grateful for.
+
+        <br><br>
+
+        I don't promise that every day will be perfect,
+        but I promise that you will always have
+        a special place in my heart.
+
+        <br><br>
+
+        Thank you for being you. ❤️
+
+        <br><br>
+
+        Forever yours ❤️
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PHOTO GALLERY
+========================= -->
+
+<section class="gallery-section">
+
+    <h2 class="title">
+        Our Memories 📸
+    </h2>
+
+    <p class="text">
+        Add your favorite pictures directly from your device.
+    </p>
+
+    <div class="photo-controls">
+
+        <button
+            class="photo-btn"
+            onclick="document.getElementById('photoInput').click()">
+
+            📸 Add Photos
+
+        </button>
+
+        <button
+            class="photo-btn"
+            onclick="document.getElementById('musicInput').click()">
+
+            🎵 Add Our Song
+
+        </button>
+
+    </div>
+
+    <div
+        class="gallery"
+        id="gallery">
+
+        <!-- Photos will appear here -->
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FINAL
+========================= -->
+
+<section class="final">
+
+    <div>
+
+        <h2 class="title">
+            One Last Thing... ❤️
+        </h2>
+
+        <p id="finalDisplay">
+
+            If I could give you one thing,
+            I would give you the ability to see yourself
+            through my eyes.
+
+            <br><br>
+
+            Then you would understand
+            just how special you really are to me.
+
+        </p>
+
+        <button
+            class="surprise-btn"
+            onclick="showSurprise()">
+
+            Open My Secret Message 💌
+
+        </button>
+
+        <div
+            class="secret"
+            id="secret">
+
+            I LOVE YOU ❤️
+
+            <br><br>
+
+            You are my favorite person,
+            my favorite feeling,
+            and my favorite part of every day. 🌹
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    Made with ❤️ especially for you
+</footer>
+
+
+<!-- =========================
+     EDITOR
+========================= -->
+
+<div
+    class="editor"
+    id="editor">
+
+    <div class="editor-box">
+
+        <button
+            class="close-btn"
+            onclick="closeEditor()">
+
+            ✕
+
+        </button>
+
+        <h2>
+            Customize Your Website ❤️
+        </h2>
+
+        <label>
+            Her Name
+        </label>
+
+        <input
+            id="nameInput"
+            type="text"
+            placeholder="Enter her name">
+
+
+        <label>
+            Intro Message
+        </label>
+
+        <textarea
+            id="introInput"
+            placeholder="Write your intro...">
+        </textarea>
+
+
+        <label>
+            Love Letter
+        </label>
+
+        <textarea
+            id="letterInput"
+            placeholder="Write your love letter...">
+        </textarea>
+
+
+        <label>
+            Final Message
+        </label>
+
+        <textarea
+            id="finalInput"
+            placeholder="Write your final message...">
+        </textarea>
+
+
+        <button
+            class="save-btn"
+            onclick="saveChanges()">
+
+            Save Changes ❤️
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   PHOTO UPLOAD
+========================= */
+
+const photoInput =
+document.getElementById("photoInput");
+
+const gallery =
+document.getElementById("gallery");
+
+
+photoInput.addEventListener("change",function(){
+
+    const files = Array.from(this.files);
+
+    files.forEach(function(file){
+
+        if(!file.type.startsWith("image/")){
+            return;
+        }
+
+        const reader =
+        new FileReader();
+
+        reader.onload=function(event){
+
+            const card =
+            document.createElement("div");
+
+            card.className="photo-card";
+
+            card.innerHTML=`
+
+                <img
+                    src="${event.target.result}"
+                    alt="Our memory">
+
+                <button
+                    onclick="this.parentElement.remove()">
+
+                    🗑️ Remove Photo
+
+                </button>
+
+            `;
+
+            gallery.appendChild(card);
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+});
+
+
+/* =========================
+   MUSIC UPLOAD
+========================= */
+
+const musicInput =
+document.getElementById("musicInput");
+
+const music =
+document.getElementById("music");
+
+const musicButton =
+document.getElementById("musicButton");
+
+
+musicInput.addEventListener("change",function(){
+
+    const file=this.files[0];
+
+    if(!file){
+        return;
+    }
+
+    const url=
+    URL.createObjectURL(file);
+
+    music.src=url;
+
+    music.play().then(function(){
+
+        musicButton.innerHTML="🔊";
+
+    }).catch(function(){
+
+        alert("Press the music button to play your song.");
+
+    });
+
+});
+
+
+/* =========================
+   MUSIC CONTROL
+========================= */
+
+function toggleMusic(){
+
+    if(!music.src){
+
+        alert("Pehle 'Add Our Song' se apna song select karo ❤️");
+
+        return;
+    }
+
+    if(music.paused){
+
+        music.play();
+
+        musicButton.innerHTML="🔊";
+
+    }else{
+
+        music.pause();
+
+        musicButton.innerHTML="🎵";
+
+    }
+
+}
+
+
+/* =========================
+   EDITOR
+========================= */
+
+function openEditor(){
+
+    document.getElementById("editor").style.display="block";
+
+}
+
+function closeEditor(){
+
+    document.getElementById("editor").style.display="none";
+
+}
+
+
+function saveChanges(){
+
+    const name=
+    document.getElementById("nameInput").value.trim();
+
+    const intro=
+    document.getElementById("introInput").value.trim();
+
+    const letter=
+    document.getElementById("letterInput").value.trim();
+
+    const final=
+    document.getElementById("finalInput").value.trim();
+
+
+    if(name){
+
+        document.getElementById("nameDisplay")
+        .textContent=name;
+
+    }
+
+
+    if(intro){
+
+        document.getElementById("introDisplay")
+        .textContent=intro;
+
+    }
+
+
+    if(letter){
+
+        document.getElementById("letterDisplay")
+        .innerHTML=
+        letter.replace(/\n/g,"<br>");
+
+    }
+
+
+    if(final){
+
+        document.getElementById("finalDisplay")
+        .innerHTML=
+        final.replace(/\n/g,"<br>");
+
+    }
+
+
+    closeEditor();
+
+}
+
+
+/* =========================
+   TYPING ANIMATION
+========================= */
+
+const messages=[
+
+    "You are my favorite person. ❤️",
+
+    "You make ordinary moments special. 🌸",
+
+    "Every love story is beautiful...",
+
+    "But ours is my favorite. ❤️",
+
+    "I would choose you again and again. 🌹"
+
+];
+
+let messageIndex=0;
+let charIndex=0;
+
+const typing=
+document.getElementById("typing");
+
+
+function typeMessage(){
+
+    if(charIndex < messages[messageIndex].length){
+
+        typing.textContent +=
+        messages[messageIndex].charAt(charIndex);
+
+        charIndex++;
+
+        setTimeout(typeMessage,65);
+
+    }else{
+
+        setTimeout(deleteMessage,1800);
+
+    }
+
+}
+
+
+function deleteMessage(){
+
+    if(charIndex>0){
+
+        typing.textContent=
+        messages[messageIndex]
+        .substring(0,charIndex-1);
+
+        charIndex--;
+
+        setTimeout(deleteMessage,30);
+
+    }else{
+
+        messageIndex++;
+
+        if(messageIndex>=messages.length){
+
+            messageIndex=0;
+
+        }
+
+        setTimeout(typeMessage,500);
+
+    }
+
+}
+
+typeMessage();
+
+
+/* =========================
+   SURPRISE
+========================= */
+
+function showSurprise(){
+
+    document.getElementById("secret")
+    .style.display="block";
+
+
+    for(let i=0;i<50;i++){
+
+        const heart=
+        document.createElement("div");
+
+        heart.innerHTML="❤️";
+
+        heart.style.position="fixed";
+
+        heart.style.left=
+        Math.random()*100+"vw";
+
+        heart.style.bottom="-40px";
+
+        heart.style.fontSize=
+        (15+Math.random()*30)+"px";
+
+        heart.style.zIndex="99999";
+
+        heart.style.pointerEvents="none";
+
+
+        document.body.appendChild(heart);
+
+
+        const duration=
+        2000+Math.random()*3000;
+
+
+        heart.animate(
+
+            [
+                {
+                    transform:"translateY(0) rotate(0)",
+                    opacity:1
+                },
+
+                {
+                    transform:
+                    `translateY(-${window.innerHeight+100}px)
+                     rotate(${Math.random()*360}deg)`,
+
+                    opacity:0
+                }
+            ],
+
+            {
+                duration:duration,
+                easing:"ease-out"
+            }
+
+        );
+
+
+        setTimeout(function(){
+
+            heart.remove();
+
+        },duration);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
